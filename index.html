@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- viewport-fit=cover lets the room run under the notch and home bar;
+         without it every env(safe-area-inset-*) in desk.css reads 0. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- The browser bar in the room's own dark (desk.css --color-bg). -->
+    <meta name="theme-color" content="#05070d" />
+    <meta name="color-scheme" content="dark" />
+    <title>Prasetyo Aji M., UI/UX designer in Jakarta</title>
+    <!-- Search and share previews. The room is drawn on a canvas, which
+         search engines cannot read, so these lines are what they see. -->
+    <meta name="google-site-verification" content="qGZuQI15a_-pRpzjTEh9b0xZRk0UpGk_i8XqMp5MWA0" />
+    <meta name="description" content="Prasetyo Aji M., UI/UX designer in Jakarta who turns complex products into clear, simple interfaces for web and mobile. Walk around the desk to see the work." />
+    <link rel="canonical" href="index.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prasetyo Aji M." />
+    <meta property="og:url" content="https://prasetyoam.vercel.app/" />
+    <meta property="og:title" content="Prasetyo Aji M., UI/UX designer in Jakarta" />
+    <meta property="og:description" content="Turning complex products into clear, simple interfaces for web and mobile. Walk around the desk to see the work." />
+    <meta property="og:image" content="https://prasetyoam.vercel.app/og-image.jpg?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A 3D desk in a dark room at night with a sign reading Available for work, UI/UX designer and a retro monitor reading Prasetyo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prasetyo Aji M., UI/UX designer in Jakarta" />
+    <meta name="twitter:description" content="Turning complex products into clear, simple interfaces for web and mobile. Walk around the desk to see the work." />
+    <meta name="twitter:image" content="https://prasetyoam.vercel.app/og-image.jpg?v=2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Prasetyo Aji Muhammad",
+        "alternateName": "Prasetyo Aji M.",
+        "jobTitle": "UI/UX Designer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Jakarta", "addressCountry": "ID" },
+        "url": "https://prasetyoam.vercel.app/"
+      }
+    </script>
+    <!-- The first frame, before desk.css arrives (the dev server adds it from
+         main.js, late): dark page, the still in its place and the loader
+         over it, so the still never shows at full size before the P. -->
+    <style>html,body{background:#05070d;height:100%;margin:0;overflow:hidden}.desk-still{object-fit:cover;width:100%;height:100%;position:fixed;inset:0}.desk-loader{z-index:20;color:#7fd4ff;text-align:center;background:#05070d;flex-direction:column;justify-content:center;align-items:center;gap:12px;margin:0;font:12px Geist Mono,ui-monospace,Menlo,monospace;display:flex;position:fixed;inset:0}.desk-loader-label{letter-spacing:.2em;text-shadow:0 0 8px #7fd4ff59;margin:0}.desk-loader-p:not([width]){display:none}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- Vercel Web Analytics: counts page views once Analytics is on for the project -->
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="_vercel/insights/script.js"></script>
+    <script defer src="_vercel/speed-insights/script.js"></script>
+    <script type="module" crossorigin src="assets/main-Bflez67j.js"></script>
+    <link rel="modulepreload" crossorigin href="assets/explorations-D1KRCBgM.js">
+    <link rel="modulepreload" crossorigin href="assets/preload-helper-By7ZjmwH.js">
+    <link rel="modulepreload" crossorigin href="assets/section-picker-BUgCbioY.js">
+    <link rel="stylesheet" crossorigin href="assets/main-mfxISvMm.css">
+  </head>
+  <body>
+    <!-- A phone held sideways sees only this (src/lib/rotate-note.css). -->
+    <div class="rotate-note" aria-hidden="true">
+      <p class="rotate-note-title">Turn your phone upright</p>
+      <p class="rotate-note-line">This site is made to be read that way</p>
+    </div>
+    <!-- A picture of the room shows instantly; the live room fades in over it
+         when ready. Sunset from 06:00 to 18:00 Jakarta time, night after, as
+         main.js timeOfDay() picks the room (?time= forces one). -->
+    <img id="still" class="desk-still" alt="" fetchpriority="high" />
+    <script>
+      ;(() => {
+        const forced = new URLSearchParams(location.search).get('time')
+        const hour = (new Date().getUTCHours() + 7) % 24
+        const sunset = forced === 'sunset' || forced === 'day' || (forced !== 'night' && hour >= 6 && hour < 18)
+        document.getElementById('still').src = sunset ? '/desk/day/still.jpg' : '/desk/still.jpg'
+      })()
+    </script>
+    <canvas id="gl" class="desk-gl" aria-label="A desk in a dark room at night. Each object opens part of the portfolio."></canvas>
+    <div class="desk-sides" aria-hidden="true"></div>
+
+    <header class="desk-top">
+      <span class="desk-name">Prasetyo Aji M.</span>
+      <div class="desk-actions">
+        <button type="button" id="sound" class="desk-chip desk-chip-icon" aria-pressed="false">
+          <!-- The bars inside are drawn by lite/sound-bars.js: short pills when off, moving bars when on. -->
+          <span id="sound-label" class="sr-only">Music off</span>
+        </button>
+        <a class="desk-chip" href="lite.html" data-leave-desk>Lite</a>
+        <div class="desk-menu-wrap">
+          <button type="button" id="menu-toggle" class="desk-chip desk-chip-icon" aria-expanded="false" aria-controls="menu">
+            <span id="menu-label">Menu</span>
+            <svg class="desk-menu-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9" /><line x1="4" y1="15" x2="20" y2="15" /></svg>
+            <svg id="menu-icon-open" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="1" /><circle cx="12" cy="5" r="1" /><circle cx="12" cy="19" r="1" />
+            </svg>
+            <svg id="menu-icon-close" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" hidden>
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+          <nav id="menu" class="desk-menu" aria-label="Site" hidden>
+            <ul class="desk-menu-card">
+              <li>
+                <button type="button" class="desk-menu-link" data-go="about">
+                  <span>About</span>
+                  <span class="desk-menu-dot" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="desk-menu-link" data-go="projects">
+                  <span>Works</span>
+                  <span class="desk-menu-dot" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="desk-menu-link" data-go="resume">
+                  <span>Resume</span>
+                  <span class="desk-menu-dot" aria-hidden="true"></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="desk-menu-link" data-go="decor">
+                  <span>Exploration</span>
+                  <span class="desk-menu-dot" aria-hidden="true"></span>
+                </button>
+              </li>
+            </ul>
+            <!-- Message sits apart as the one call to action. -->
+            <button type="button" class="desk-menu-cta" data-go="message">
+              <span>Send a message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Desktop: a quiet text row along the bottom, keys 1 to 5. Phones: a
+         floating glass tab bar with icons in place of the Menu, Message apart
+         as the one call to action (after Zomato's bottom bar). -->
+    <nav id="legend" class="desk-legend" aria-label="Quick navigation">
+      <div class="desk-legend-tabs">
+        <button type="button" data-go="about"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg><kbd>[1]</kbd> <span>About</span></button>
+        <button type="button" data-go="projects"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" /></svg><kbd>[2]</kbd> <span>Works</span></button>
+        <button type="button" data-go="resume"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></svg><kbd>[3]</kbd> <span>Resume</span></button>
+        <button type="button" data-go="decor"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg><kbd>[4]</kbd> <span>Exploration</span></button>
+      </div>
+      <button type="button" class="desk-legend-cta" data-go="message"><svg class="desk-legend-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg><kbd>[5]</kbd> <span>Message</span></button>
+    </nav>
+
+    <!-- On a phone this becomes a round close in the Menu's place (desk.css),
+         so the arrow and words give way to the cross there. -->
+    <button type="button" id="board-back" class="desk-chip board-back" aria-label="Back to desk" hidden>
+      <svg class="board-back-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />
+      </svg>
+      <svg class="board-back-close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+      <span class="board-back-label">Back to desk</span>
+    </button>
+
+    <!-- Under the resume sheet: turn the page. -->
+    <div id="resume-controls" class="resume-controls" hidden>
+      <button type="button" id="resume-prev" class="desk-chip resume-turn" aria-label="Previous page">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+      </button>
+      <span id="resume-page" class="resume-dots" role="img" aria-label="Page 1 of 2"></span>
+      <button type="button" id="resume-next" class="desk-chip resume-turn" aria-label="Next page">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+      </button>
+    </div>
+
+    <p id="tip" class="desk-tip" role="status"></p>
+    <div id="desk-cue" class="desk-cue" aria-hidden="true" hidden></div>
+    <p id="hint" class="desk-hint">Explore the desk</p>
+    <dialog id="welcome" class="desk-welcome" aria-labelledby="welcome-title">
+      <section class="desk-welcome-panel">
+        <header class="desk-welcome-head">
+          <p class="desk-welcome-path">C:\DESK</p>
+          <h2 id="welcome-title" class="desk-welcome-title">Welcome to my desk</h2>
+          <p class="desk-welcome-sub">A small room. A little about my work</p>
+        </header>
+        <ul class="desk-welcome-tips">
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 9 2 12 5 15" /><polyline points="9 5 12 2 15 5" /><polyline points="15 19 12 22 9 19" /><polyline points="19 9 22 12 19 15" /><line x1="2" y1="12" x2="22" y2="12" /><line x1="12" y1="2" x2="12" y2="22" /></svg>Drag to look around</li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>Select any object to open</li>
+        </ul>
+        <div class="desk-welcome-actions">
+          <button type="button" class="desk-welcome-enter" autofocus>Explore the 3D Desk</button>
+          <a class="desk-welcome-lite" href="lite.html" data-leave-desk>View Lite</a>
+        </div>
+      </section>
+    </dialog>
+    <!-- Phones only (main.js openAbout): About's words as page text in a glass
+         sheet under the monitor, which keeps the portrait. Pull its handle
+         down or tap anywhere off it to go back to the desk. -->
+    <!-- Phones: the room behind the About sheet; a tap on it closes About.
+         A plain tap on the room could turn into a look-around drag instead. -->
+    <button type="button" id="about-backdrop" class="about-backdrop" aria-label="Close About" tabindex="-1" hidden></button>
+    <section id="about-sheet" class="os-window about-sheet" role="dialog" aria-labelledby="about-sheet-title" hidden>
+      <!-- Above the sheet, as on the music player: no close button, just
+           the words over the room, which a tap anywhere on closes. -->
+      <button type="button" class="about-dismiss" tabindex="-1">Tap outside to close</button>
+      <header class="os-titlebar about-sheet-bar">
+        <span class="sheet-grip" aria-hidden="true"></span>
+        <span id="about-sheet-title" class="os-path">C:\ABOUT</span>
+      </header>
+      <div class="about-sheet-body"></div>
+    </section>
+    <div id="loader" class="desk-loader" role="status">
+      <canvas class="desk-loader-p" aria-hidden="true"></canvas>
+      <p class="desk-loader-label">LOADING 0%</p>
+      <!-- The CRT's bright line when the screen turns on into the room. -->
+      <span class="desk-loader-line" aria-hidden="true"></span>
+    </div>
+
+    <button type="button" id="music-backdrop" class="music-backdrop" aria-label="Close music player" tabindex="-1"></button>
+    <section id="music-player" class="music-player" aria-labelledby="music-title" hidden>
+      <div class="music-art" aria-hidden="true"><span class="music-disc"></span></div>
+      <div class="music-player-track">
+        <!-- Title and artist follow the playlist (rain.js TRACKS, player.js sync). -->
+        <h2 id="music-title">Bossa Nova House</h2>
+        <p id="music-artist">ArtManzh</p>
+      </div>
+      <header class="music-player-head">
+        <button type="button" id="music-close" class="holo-close" aria-label="Close music player">
+          <span class="music-dismiss-hint">Tap outside to close</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+      <div class="music-timeline">
+        <!-- The wave is the progress bar: played bars light up, click or drag to jump. -->
+        <canvas id="music-wave" class="music-wave" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></canvas>
+        <div class="music-time"><span id="music-elapsed">0:00</span><span id="music-duration">0:00</span></div>
+      </div>
+      <div class="music-controls">
+        <button type="button" id="music-back" class="music-control" aria-label="Previous track" title="Previous track">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20" /><line x1="5" y1="19" x2="5" y2="5" /></svg>
+        </button>
+        <button type="button" id="music-play" class="music-control music-control-primary" aria-label="Play music">
+          <svg id="music-play-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>
+          <svg id="music-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+        </button>
+        <button type="button" id="music-forward" class="music-control" aria-label="Next track" title="Next track">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" /><line x1="19" y1="5" x2="19" y2="19" /></svg>
+        </button>
+      </div>
+      <div class="music-volume">
+        <button type="button" id="music-mute" class="music-control" aria-label="Mute music" aria-pressed="false">
+          <svg id="music-sound-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /></svg>
+          <svg id="music-muted-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><line x1="23" y1="9" x2="17" y2="15" /><line x1="17" y1="9" x2="23" y2="15" /></svg>
+        </button>
+        <!-- Volume as five level bars instead of a second slider. -->
+        <div class="music-levels" role="group" aria-label="Music volume">
+          <button type="button" class="music-level" data-level="1" aria-label="Volume 1 of 5"></button>
+          <button type="button" class="music-level" data-level="2" aria-label="Volume 2 of 5"></button>
+          <button type="button" class="music-level" data-level="3" aria-label="Volume 3 of 5"></button>
+          <button type="button" class="music-level" data-level="4" aria-label="Volume 4 of 5"></button>
+          <button type="button" class="music-level" data-level="5" aria-label="Volume 5 of 5"></button>
+        </div>
+      </div>
+      <audio id="music-audio" src="desk/music/bossa-nova-house.mp3" preload="none" hidden></audio>
+      <p id="music-status" class="music-player-status" role="status"></p>
+    </section>
+
+    <!-- Hologram panels open here, on the side. -->
+    <aside id="panel" class="holo" aria-live="polite" hidden>
+      <div class="holo-frame">
+        <span class="holo-corner tl"></span><span class="holo-corner tr"></span>
+        <span class="holo-corner bl"></span><span class="holo-corner br"></span>
+        <header class="holo-head">
+          <span id="panel-index" class="holo-index"></span>
+          <button type="button" id="panel-close" class="holo-close" aria-label="Close panel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </header>
+        <h2 id="panel-title" class="holo-title"></h2>
+        <div id="panel-body" class="holo-body"></div>
+      </div>
+    </aside>
+
+    <!-- Message: the letter from the envelope becomes this form once it faces the visitor. -->
+    <section id="letter" class="letter" aria-labelledby="letter-title" hidden>
+      <form id="letter-form" class="letter-paper" novalidate>
+        <p class="letter-to">To: Prasetyo</p>
+        <h2 id="letter-title">Leave a message</h2>
+        <div class="letter-fields">
+          <label><span>Your name <span class="letter-required" aria-hidden="true">*</span></span> <input name="name" autocomplete="name" required /></label>
+          <label><span>Your email <span class="letter-required" aria-hidden="true">*</span></span> <input name="email" type="email" autocomplete="email" spellcheck="false" required /></label>
+        </div>
+        <label class="letter-message"><span>Message <span class="letter-required" aria-hidden="true">*</span></span> <textarea name="message" rows="3" required></textarea></label>
+        <!-- A trap for bots: hidden from people, ignored by the form service if ticked. -->
+        <input type="checkbox" name="botcheck" class="letter-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="letter-actions">
+          <p id="letter-status" class="letter-status" role="status"></p>
+          <button type="button" id="letter-close" class="letter-button">Close</button>
+          <button type="submit" id="letter-send" class="letter-button letter-send">Send</button>
+        </div>
+        <!-- Asked before a typed message is thrown away. -->
+        <div id="letter-confirm" class="letter-confirm" role="alertdialog" aria-labelledby="letter-confirm-text" hidden>
+          <p id="letter-confirm-text">Discard your message?</p>
+          <div class="letter-confirm-actions">
+            <button type="button" id="letter-keep" class="letter-button">Keep writing</button>
+            <button type="button" id="letter-discard" class="letter-button letter-send">Discard</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Works, after the floppy loads: a glass window over the room, laid out
+         like a Finder column with a folder per item, blue for a case study,
+         red for a project he built (data-folder). Opening one shows its
+         study in the same window. -->
+    <section id="projects-view" class="projects-view" aria-label="Works" tabindex="-1" hidden>
+      <div class="os-window">
+        <header class="os-titlebar">
+          <!-- Mac-style lights, then the path. The window is always
+               maximized, so only red works: yellow and green stay, greyed
+               out, so it still reads as a Mac window. -->
+          <div class="os-title-left">
+            <div class="os-lights" role="group" aria-label="Window">
+              <button type="button" class="os-light os-close" aria-label="Close"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg></button>
+              <button type="button" class="os-light os-min" aria-label="Minimize" disabled></button>
+              <button type="button" class="os-light os-max" aria-label="Maximize" disabled></button>
+            </div>
+            <span class="os-path">C:\WORKS</span>
+          </div>
+          <!-- Finder's view switcher: columns (the default), icons, list. -->
+          <div class="os-views" role="group" aria-label="View">
+            <button type="button" class="os-view" data-view="columns" aria-label="Columns" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7m0-18H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7m0-18v18" /></svg></button>
+            <button type="button" class="os-view" data-view="icons" aria-label="Icons" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg></button>
+            <button type="button" class="os-view" data-view="list" aria-label="List" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" /></svg></button>
+          </div>
+        </header>
+        <!-- Like a Finder window: the projects in columns with the picked one
+             previewed (the first view; case-view.js fills the preview), as
+             tiles, or as a list. -->
+        <div class="os-browser" data-view="columns">
+          <ul class="os-list" role="listbox" aria-label="Works">
+            <li class="os-row project-card" data-folder="projects" data-slug="spendwise" data-name="Expense tracker" data-index="1" style="--cover: var(--cover-spendwise)">
+              <span class="os-folder" aria-hidden="true"></span>
+              <span class="os-row-name">Expense tracker</span>
+              <svg class="os-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <!-- No study: opens mockustudio.app in a new tab (case-view.js). -->
+            <li class="os-row project-card" data-folder="projects" data-slug="mocku" data-name="Mockup generator" data-index="2" style="--cover: #6f8a4f">
+              <span class="os-folder" aria-hidden="true"></span>
+              <span class="os-row-name">Mockup generator</span>
+              <svg class="os-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li class="os-row project-card" data-folder="case-studies" data-slug="evcharging" data-name="EV charging web app" data-index="3" style="--cover: var(--cover-evcharging)">
+              <span class="os-folder" aria-hidden="true"></span>
+              <span class="os-row-name">EV charging web app</span>
+              <svg class="os-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li class="os-row project-card" data-folder="case-studies" data-slug="pegipegi" data-name="Hotel booking app" data-index="4" style="--cover: var(--cover-pegipegi)">
+              <span class="os-folder" aria-hidden="true"></span>
+              <span class="os-row-name">Hotel booking app</span>
+              <svg class="os-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li class="os-row project-card" data-folder="case-studies" data-slug="shopeemall" data-name="Shopping app search" data-index="5" style="--cover: var(--cover-shopee)">
+              <span class="os-folder" aria-hidden="true"></span>
+              <span class="os-row-name">Shopping app search</span>
+              <svg class="os-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li class="os-row project-card" data-folder="case-studies" data-slug="waze" data-name="Navigation app" data-index="6" style="--cover: var(--cover-waze)">
+              <span class="os-folder" aria-hidden="true"></span>
+              <span class="os-row-name">Navigation app</span>
+              <svg class="os-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li class="os-row project-card" data-folder="case-studies" data-slug="cek-toko-obat" data-name="Pharmacy ordering app" data-index="7" style="--cover: var(--cover-cekobat)">
+              <span class="os-folder" aria-hidden="true"></span>
+              <span class="os-row-name">Pharmacy ordering app</span>
+              <svg class="os-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+            <li class="os-row project-card" data-folder="case-studies" data-slug="reservation" data-name="Restaurant host tablet" data-index="8" style="--cover: var(--cover-reservation)">
+              <span class="os-folder" aria-hidden="true"></span>
+              <span class="os-row-name">Restaurant host tablet</span>
+              <svg class="os-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </li>
+          </ul>
+          <div class="os-preview" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exploration: laid exactly over the wall display once the camera settles on it. -->
+    <section id="explore-view" class="explore-view" aria-label="Exploration" hidden>
+      <!-- The tablet's screen as an iPad running Photos: status bar, the
+           library grid, the viewer with its scrubber, the home indicator. -->
+      <div class="ipad-status" aria-hidden="true">
+        <span class="ipad-clock"></span>
+        <span class="ipad-status-icons">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.86a10 10 0 0 1 14 0" /><path d="M8.5 16.43a5 5 0 0 1 7 0" /></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="10" x="2" y="7" rx="2" ry="2" /><line x1="22" x2="22" y1="11" y2="13" /><line x1="6" x2="6" y1="11" y2="13" /><line x1="10" x2="10" y1="11" y2="13" /><line x1="14" x2="14" y1="11" y2="13" /></svg>
+        </span>
+      </div>
+      <!-- iPadOS 26's floating sidebar: its title, then every piece, each
+           one opening its photo. A phone has none (iPhone Photos). -->
+      <nav class="ipad-sidebar" aria-label="Exploration">
+        <span class="ipad-sidebar-title">Exploration</span>
+        <div class="ipad-sidebar-list"></div>
+      </nav>
+      <div class="explore-gallery">
+        <!-- Phones: Photos' large title with the count under it (desk.css
+             shows it while the view fills the window). -->
+        <header class="explore-head">
+          <h2 class="explore-title">Exploration</h2>
+          <span class="explore-total"></span>
+        </header>
+        <div class="explore-grid"></div>
+      </div>
+      <div class="explore-viewer" hidden>
+        <header class="explore-viewer-bar">
+          <button type="button" class="explore-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            Exploration
+          </button>
+          <div class="explore-viewer-heading">
+            <h3 class="explore-viewer-title"></h3>
+            <span class="explore-viewer-count"></span>
+          </div>
+        </header>
+        <div class="explore-stage">
+          <img alt="" decoding="async" draggable="false" />
+          <button type="button" class="explore-prev" aria-label="Previous exploration"></button>
+          <button type="button" class="explore-next" aria-label="Next exploration"></button>
+        </div>
+        <div class="explore-strip"></div>
+      </div>
+      <div class="ipad-home" aria-hidden="true"></div>
+    </section>
+
+  </body>
+</html>
